@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/gatjidolbom/icon.png" />
+    <link rel="apple-touch-icon" href="/gatjidolbom/icon.png" />
     <title>같이돌봄 초대</title>
     <style>
       :root { --bg:#f4f5f7; --surface:rgba(255,255,255,.86); --border:rgba(17,24,39,.08); --text:#111827; --text-2:#4b5563; --text-3:#8e8e93; --primary:#2f7bf6; --note:rgba(47,123,246,.08); }
@@ -14,7 +16,7 @@
       body { margin:0; background:var(--bg); color:var(--text); font:16px/1.7 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif; word-break:keep-all; overflow-wrap:anywhere; }
       main { max-width:480px; margin:0 auto; padding:40px 16px 64px; }
       article { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:32px 24px; text-align:center; }
-      .app-icon { width:72px; height:72px; margin:0 auto 12px; border-radius:18px; display:grid; place-items:center; font-size:36px; background:linear-gradient(135deg,#3f86ff,#4fd1c5); color:#fff; }
+      .app-icon { display:block; width:72px; height:72px; margin:0 auto 12px; border-radius:22%; }
       h1 { margin:0 0 4px; font-size:24px; line-height:1.3; }
       p { margin:8px 0; color:var(--text-2); }
       .code { margin:20px 0 12px; padding:16px; border-radius:14px; background:var(--note); color:var(--text); font:700 30px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.12em; user-select:all; }
@@ -28,7 +30,7 @@
   <body>
     <main>
       <article>
-        <div class="app-icon" aria-hidden="true">🏠</div>
+        <img class="app-icon" src="/gatjidolbom/icon.png" alt="같이돌봄" width="72" height="72" />
         <h1 id="title"></h1>
         <p id="desc"></p>
         <div id="valid" hidden>
@@ -81,7 +83,8 @@
         var openUrl = android ? intent : scheme;
 
         $('valid').hidden = false;
-        set('code', code); set('copy', t.copy); set('open', t.open); set('hint', t.hint);
+        var shown = code.length > 4 ? code.slice(0, 4) + '-' + code.slice(4) : code;
+        set('code', shown); set('copy', t.copy); set('open', t.open); set('hint', t.hint);
         $('open').href = openUrl;
 
         if (kakao) {
@@ -96,7 +99,7 @@
             var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(code).then(done, fallback);
+            navigator.clipboard.writeText(shown).then(done, fallback);
           } else { fallback(); }
         });
 
