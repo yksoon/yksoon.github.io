@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>같이돌봄 초대</title>
+    <style>
+      :root { --bg:#f4f5f7; --surface:rgba(255,255,255,.86); --border:rgba(17,24,39,.08); --text:#111827; --text-2:#4b5563; --text-3:#8e8e93; --primary:#2f7bf6; --note:rgba(47,123,246,.08); }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg:#0c0d10; --surface:rgba(28,28,30,.9); --border:rgba(255,255,255,.08); --text:#f5f5f7; --text-2:#aeaeb2; --text-3:#8e8e93; --primary:#4c93ff; --note:rgba(76,147,255,.14); }
+      }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--bg); color:var(--text); font:16px/1.7 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif; word-break:keep-all; overflow-wrap:anywhere; }
+      main { max-width:480px; margin:0 auto; padding:40px 16px 64px; }
+      article { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:32px 24px; text-align:center; }
+      .app-icon { width:72px; height:72px; margin:0 auto 12px; border-radius:18px; display:grid; place-items:center; font-size:36px; background:linear-gradient(135deg,#3f86ff,#4fd1c5); color:#fff; }
+      h1 { margin:0 0 4px; font-size:24px; line-height:1.3; }
+      p { margin:8px 0; color:var(--text-2); }
+      .code { margin:20px 0 12px; padding:16px; border-radius:14px; background:var(--note); color:var(--text); font:700 30px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.12em; user-select:all; }
+      .btn { display:block; width:100%; margin-top:10px; padding:14px 16px; border-radius:14px; border:1px solid var(--border); background:transparent; color:var(--text); font:600 16px/1.4 inherit; font-family:inherit; text-decoration:none; cursor:pointer; }
+      .btn.primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+      .small { margin-top:20px; color:var(--text-3); font-size:14px; }
+      .small a { color:var(--primary); }
+      [hidden] { display:none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <div class="app-icon" aria-hidden="true">🏠</div>
+        <h1 id="title"></h1>
+        <p id="desc"></p>
+        <div id="valid" hidden>
+          <div class="code" id="code" aria-live="polite"></div>
+          <button class="btn" id="copy" type="button"></button>
+          <a class="btn primary" id="open" href="#"></a>
+          <p class="small" id="hint"></p>
+          <a class="btn" id="ext" href="#" hidden></a>
+        </div>
+        <div id="invalid" hidden>
+          <p class="small"><a href="index.html" id="home"></a></p>
+        </div>
+        <a class="btn" id="ios" href="https://apps.apple.com/app/id6843891942" rel="noopener"></a>
+        <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.yksoon.gatjidolbom" rel="noopener"></a>
+      </article>
+    </main>
+    <script>
+      (function () {
+        var T = {
+          ko: { title: '같이돌봄 초대', desc: '초대 코드로 우리 가족 공간에 참여해요.', bad: '코드가 올바르지 않아요', badDesc: '초대 링크를 다시 확인해 주세요.', home: '같이돌봄 소개 보기', copy: '코드 복사', copied: '복사했어요', open: '앱에서 열기', hint: "앱이 없다면 설치한 뒤 '코드로 참여하기'에 코드를 붙여넣어 주세요.", ext: '다른 브라우저로 열기', ios: 'App Store에서 받기', play: 'Google Play에서 받기' },
+          en: { title: 'Gatjidolbom invitation', desc: 'Join your family space with this invite code.', bad: 'This code is not valid', badDesc: 'Please check the invite link again.', home: 'About the app', copy: 'Copy code', copied: 'Copied', open: 'Open in app', hint: "If you don't have the app, install it and paste the code under 'Join with a code'.", ext: 'Open in another browser', ios: 'Get on the App Store', play: 'Get it on Google Play' },
+          ja: { title: 'Gatjidolbom への招待', desc: '招待コードで家族のスペースに参加しましょう。', bad: 'コードが正しくありません', badDesc: '招待リンクをもう一度ご確認ください。', home: 'アプリについて', copy: 'コードをコピー', copied: 'コピーしました', open: 'アプリで開く', hint: 'アプリがない場合はインストール後、「コードで参加」にコードを貼り付けてください。', ext: '別のブラウザで開く', ios: 'App Store で入手', play: 'Google Play で入手' },
+          es: { title: 'Invitación a Gatjidolbom', desc: 'Únete al espacio de tu familia con este código de invitación.', bad: 'El código no es válido', badDesc: 'Revisa de nuevo el enlace de invitación.', home: 'Sobre la app', copy: 'Copiar código', copied: 'Copiado', open: 'Abrir en la app', hint: "Si no tienes la app, instálala y pega el código en 'Unirse con un código'.", ext: 'Abrir en otro navegador', ios: 'Descargar en App Store', play: 'Disponible en Google Play' }
+        };
+        var lang = ((navigator.language || 'en') + '').slice(0, 2).toLowerCase();
+        if (!T[lang]) lang = 'en';
+        var t = T[lang];
+        document.documentElement.lang = lang;
+        function $(id) { return document.getElementById(id); }
+        function set(id, s) { $(id).textContent = s; }
+
+        var raw = new URLSearchParams(location.search).get('code') || '';
+        var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        var ok = /^[A-HJ-NP-Z2-9]{6,8}$/.test(code);
+
+        document.title = t.title;
+        set('title', ok ? t.title : t.bad);
+        set('desc', ok ? t.desc : t.badDesc);
+        set('ios', t.ios); set('play', t.play); set('home', t.home);
+        if (!ok) { $('invalid').hidden = false; return; }
+
+        var ua = navigator.userAgent || '';
+        var android = /Android/i.test(ua);
+        var kakao = /KAKAOTALK/i.test(ua);
+        var playUrl = $('play').href;
+        var scheme = 'gatjidolbom://invite?code=' + encodeURIComponent(code);
+        var intent = 'intent://invite?code=' + encodeURIComponent(code) +
+          '#Intent;scheme=gatjidolbom;package=com.yksoon.gatjidolbom;S.browser_fallback_url=' +
+          encodeURIComponent(playUrl) + ';end';
+        var openUrl = android ? intent : scheme;
+
+        $('valid').hidden = false;
+        set('code', code); set('copy', t.copy); set('open', t.open); set('hint', t.hint);
+        $('open').href = openUrl;
+
+        if (kakao) {
+          $('ext').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+          set('ext', t.ext); $('ext').hidden = false;
+        }
+
+        $('copy').addEventListener('click', function () {
+          var done = function () { set('copy', t.copied); setTimeout(function () { set('copy', t.copy); }, 1800); };
+          var fallback = function () {
+            var r = document.createRange(); r.selectNodeContents($('code'));
+            var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(done, fallback);
+          } else { fallback(); }
+        });
+
+        if (android) { setTimeout(function () { location.href = intent; }, 300); }
+      })();
+    </script>
+  </body>
+</html>
