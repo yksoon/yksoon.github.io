@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>개인정보처리방침 · 페이블윈드</title>
+    <meta name="description" content="페이블윈드 개인정보처리방침" />
+    <link rel="alternate" hreflang="ko" href="https://yksoon.github.io/fablewind/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://yksoon.github.io/fablewind/privacy.en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://yksoon.github.io/fablewind/privacy.html" />
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --surface: rgba(255, 255, 255, 0.86);
+        --border: rgba(17, 24, 39, 0.08);
+        --text: #111827;
+        --text-2: #4b5563;
+        --text-3: #8e8e93;
+        --primary: #2f7bf6;
+        --note: rgba(47, 123, 246, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0d10;
+          --surface: rgba(28, 28, 30, 0.9);
+          --border: rgba(255, 255, 255, 0.08);
+          --text: #f5f5f7;
+          --text-2: #aeaeb2;
+          --text-3: #8e8e93;
+          --primary: #4c93ff;
+          --note: rgba(76, 147, 255, 0.14);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.7 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 16px 64px;
+      }
+      article {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 32px 24px;
+      }
+      .eyebrow { margin: 0; color: var(--text-3); font-size: 14px; font-weight: 600; }
+      h1 { margin: 4px 0 4px; font-size: 28px; line-height: 1.3; }
+      .meta { margin: 0 0 24px; color: var(--text-3); font-size: 14px; }
+      h2 { margin: 32px 0 8px; font-size: 19px; }
+      h3 { margin: 20px 0 6px; font-size: 16px; }
+      p, li { color: var(--text-2); }
+      p { margin: 8px 0; }
+      ul { margin: 8px 0; padding-left: 20px; }
+      li { margin: 4px 0; }
+      strong { color: var(--text); }
+      a { color: var(--primary); }
+      .note {
+        margin: 16px 0;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--note);
+        color: var(--text);
+        font-size: 15px;
+      }
+      footer { margin-top: 24px; text-align: center; color: var(--text-3); font-size: 14px; }
+      .hero { text-align: center; padding: 16px 0 8px; }
+      .app-icon {
+        width: 88px; height: 88px; margin: 0 auto 16px; border-radius: 22px;
+        display: grid; place-items: center; font-size: 44px;
+        background: linear-gradient(135deg, #3f86ff, #4fd1c5); color: #fff;
+      }
+      .hero h1 { font-size: 30px; }
+      .tagline { margin: 4px 0 0; color: var(--text-2); }
+      .features { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+      .features li {
+        margin: 0; padding: 14px 16px; border-radius: 14px;
+        background: var(--note); color: var(--text);
+      }
+      .features li span { display: block; color: var(--text-2); font-size: 14px; }
+      .links { display: grid; gap: 10px; margin-top: 24px; }
+      .links a {
+        display: block; padding: 14px 16px; border-radius: 14px; text-decoration: none;
+        border: 1px solid var(--border); color: var(--text); font-weight: 600;
+      }
+      .links a::after { content: '›'; float: right; color: var(--text-3); }
+          .lang { margin: 0 0 16px; font-size: 14px; color: var(--text-3); }
+      .lang a, .lang strong { margin-right: 10px; }
+      .lang strong { color: var(--text); }
+          .lang { margin: 0 0 16px; font-size: 14px; color: var(--text-3); }
+      .lang a, .lang strong { margin-right: 10px; }
+      .lang strong { color: var(--text); }
+          .lang { margin: 0 0 16px; font-size: 14px; color: var(--text-3); }
+      .lang a, .lang strong { margin-right: 10px; }
+      .lang strong { color: var(--text); }
+      table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+      th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--text-2); }
+      th { background: var(--note); color: var(--text); }
+      .tbl { overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+      <!-- TODO(출시 전 확정 필요): 시행일 확정, 법률 자문(저작권·개인정보), Anthropic ZDR·ElevenLabs 보존 설정 확정, 국외 이전 사업자 최종 목록, 거래기록 보존 기간(법률 확인), 앱 내 계정 삭제 경로 최종 문구, 스토어 개인정보 라벨·Play 데이터 보안 양식과 대조, 사업자 정책 링크 점검 -->
+      <nav class="lang" aria-label="Language"><strong lang="ko">한국어</strong> <a href="privacy.en.html" hreflang="en" lang="en">English</a></nav>
+      <p class="eyebrow">페이블윈드 (FableWind)</p>
+      <h1>개인정보처리방침</h1>
+      <p class="meta">시행일 2026-12-21 (초안)</p>
+      <p>페이블윈드(이하 "앱")를 개발·운영하는 개인 개발자 YKSoon(이하 "개발자")는 「개인정보 보호법」 등 관련 법령을 준수하며, 이용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 어떻게 처리하는지 설명합니다.</p>
+      <aside class="note">요약: 촬영한 책 이미지, 인식된 텍스트, 낭독 대본, 합성 오디오는 <strong>기기에만 저장</strong>되며 개발자의 서버에 저장되지 않습니다. 서버(Supabase)는 AI 요청을 중계하고 이용 권수를 확인할 뿐 본문을 저장하거나 기록하지 않습니다. 광고와 추적(ATT/IDFA)은 없으며 정보를 판매하지 않습니다.</aside>
+
+      <h2>제1조 (수집·처리하는 항목 및 목적)</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>항목</th><th>저장 위치</th><th>목적</th></tr></thead>
+        <tbody>
+          <tr><td>익명 사용자 ID(임의 생성 uuid)</td><td>서버(Supabase)·기기</td><td>이용 권수 관리, 구매와 계정 연결</td></tr>
+          <tr><td>무료 체험 중복 방지 정보: Android는 기기 식별값(SSAID)의 HMAC 해시값만, iOS는 Apple DeviceCheck 비트(Apple이 보관)</td><td>서버(Android 해시) / Apple(iOS)</td><td>무료 체험 중복 이용 방지</td></tr>
+          <tr><td>이용 권수 기록(권 수, 시각, 출처)</td><td>서버·기기(캐시)</td><td>이용량 계산과 과금</td></tr>
+          <tr><td>구매 거래 ID, 구독 상태</td><td>서버, 결제 사업자(Apple/Google, RevenueCat)</td><td>결제 검증과 이용 권한 확인</td></tr>
+          <tr><td>요청 기록(함수명, 상태 코드, 처리 시간, 바이트 수, 사용자 ID의 해시값)</td><td>서버 로그</td><td>장애 대응, 남용 방지</td></tr>
+          <tr><td>책 촬영 이미지</td><td>기기(임시. 압축본 생성 직후 원본 삭제, 대본 생성 후 압축본 삭제)</td><td>대본 생성(AI 전송)</td></tr>
+          <tr><td>인식된 텍스트·낭독 대본</td><td>기기</td><td>낭독 재생</td></tr>
+          <tr><td>합성 오디오</td><td>기기</td><td>오프라인 재생</td></tr>
+          <tr><td>표지 썸네일, 페이지 식별용 지문(경량 해시)</td><td>기기</td><td>책장 표시, 페이지 매칭</td></tr>
+          <tr><td>설정(언어, 목소리, 모드)</td><td>기기</td><td>개인화</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>수집하지 않는 정보:</strong> 이메일, 이름, 전화번호, 자녀 정보, 위치, 광고 식별자(IDFA/AAID)는 수집하지 않습니다. 앱은 회원가입 없이 익명 ID로 동작합니다.</p>
+      <p><strong>Local-First 원칙:</strong> 책 이미지, 텍스트, 대본, 오디오는 개발자의 서버 DB·스토리지·로그·분석 이벤트에 저장하거나 전송하지 않으며, 다른 이용자와 공유하는 기능도 없습니다. 서버(Supabase Edge Functions)는 AI 요청을 처리 사업자에게 전달하는 동안 메모리에서만 다루고 응답 후 즉시 폐기하며, 로그에는 위 표의 메타데이터 수준만 남깁니다.</p>
+
+      <h2>제2조 (처리위탁 및 국외 이전)</h2>
+      <p>앱의 기능 제공을 위해 아래 사업자에게 정보가 전송되며, 대부분 대한민국 밖(미국 등)에서 처리됩니다. 이전은 해당 기능을 사용하는 시점에 네트워크를 통해 이루어집니다. 이용자가 국외 이전을 원하지 않는 경우 해당 기능(대본 생성·음성 합성)을 사용할 수 없습니다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>수탁·이전 대상</th><th>이전 항목</th><th>목적</th><th>보유 기간</th></tr></thead>
+        <tbody>
+          <tr><td>Anthropic, PBC (Claude API, 미국) - 대본 생성 기본 사업자</td><td>압축된 책 페이지 이미지, 지시문</td><td>이미지 속 글의 인식과 감정 대본 생성</td><td>Anthropic의 정책에 따름(API 입출력의 기본 보관·삭제 정책 적용)</td></tr>
+          <tr><td>Google LLC (Gemini API, 미국) - 대체 사업자(대본 생성 시 Anthropic 대신 사용될 수 있음)</td><td>압축된 책 페이지 이미지, 지시문</td><td>이미지 속 글의 인식과 감정 대본 생성</td><td>Google의 정책에 따름</td></tr>
+          <tr><td>ElevenLabs (미국) - 음성 합성</td><td>낭독할 문장 텍스트, 목소리 설정</td><td>낭독 오디오 합성</td><td>ElevenLabs의 정책에 따름(합성 직후 기록 삭제를 시도함)</td></tr>
+          <tr><td>Supabase (인증·쿼터·AI 요청 중계)</td><td>익명 사용자 ID, 이용 권수 기록, 기기 체험 해시, 요청 메타데이터. AI 요청 본문은 메모리 통과만</td><td>익명 인증, 이용 권수 검증, AI 키 보호를 위한 중계</td><td>계정 삭제 시까지(요청 로그는 Supabase 보존 정책에 따름)</td></tr>
+          <tr><td>Apple, Google (앱 내 결제)</td><td>구매 거래 정보</td><td>결제 처리</td><td>각 사업자 정책 및 관련 법령에 따름</td></tr>
+          <tr><td>RevenueCat, Inc. (미국, 구독·구매 검증)</td><td>익명 사용자 ID, 구매 거래 ID, 구독 상태</td><td>구매 검증과 이용 권한 확인</td><td>RevenueCat의 정책에 따름</td></tr>
+        </tbody>
+      </table></div>
+      <p>개발자는 각 사업자가 이전된 정보를 개발자의 서비스 제공 목적 범위에서 처리하도록 관리합니다. 사업자별 구체적인 보관 일수와 학습 이용 여부는 각 사업자의 약관·정책이 정하며, 개발자는 상업용 API 약관에 따라 입력 정보가 모델 학습에 사용되지 않도록 하는 설정과 계약을 적용하는 것을 원칙으로 합니다.</p>
+
+      <h2>제3조 (보유 기간 및 파기)</h2>
+      <ul>
+        <li>기기에 저장된 책 이미지·텍스트·대본·오디오·지문은 이용자가 책을 삭제하거나 앱을 삭제할 때까지 보관되며, 삭제 시 함께 파기됩니다. 촬영 원본과 압축 이미지는 위 표의 시점에 즉시 삭제되고, 비정상 종료로 남은 임시 파일은 다음 앱 실행 시 24시간이 지난 것부터 정리됩니다.</li>
+        <li>서버의 익명 ID, 이용 권수 기록, 체험 해시는 계정 삭제 시까지 보관 후 파기합니다. 관련 법령에 따라 보존해야 하는 구매 거래 식별자는 해당 법령의 기간 동안만 별도로 보관합니다.</li>
+        <li>iOS에서는 이용자가 직접 설정한 iCloud 또는 기기 백업에 앱 데이터가 포함될 수 있으며, 이는 개발자의 서버가 아닙니다. Android에서는 앱 데이터 백업을 사용하지 않으므로 기기를 바꾸면 책 데이터가 이전되지 않습니다.</li>
+      </ul>
+
+      <h2>제4조 (광고·추적·정보 판매)</h2>
+      <p>앱에는 광고가 없으며 Google AdMob 등 광고 SDK를 사용하지 않습니다. 앱 추적 투명성(ATT) 권한을 요청하지 않고 IDFA·AAID 등 광고 식별자를 수집하지 않으며, 이용자를 추적하지 않습니다. 개인정보를 판매하거나 마케팅 목적으로 제3자에게 제공하지 않습니다.</p>
+
+      <h2>제5조 (아동 관련 정보의 처리)</h2>
+      <p>앱은 보호자(부모)가 자녀에게 책을 읽어 주는 용도로 사용하는 도구이며, 아동이 직접 이용하는 것을 전제로 하지 않고 아동 전용(Kids) 카테고리로 제공하지 않습니다. 앱은 자녀의 이름·나이·사진 등 아동의 개인정보를 수집하지 않으며, 회원가입도 요구하지 않습니다. 구매는 보호자가 진행하도록 설계되어 있습니다. 만 14세 미만 아동의 정보가 수집된 사실을 알게 되면 지체 없이 삭제합니다. 이용자가 촬영하는 책에 아동의 사진이나 이름이 우연히 포함될 수 있는 경우를 대비해, 개인 정보가 담긴 페이지는 촬영하지 않기를 권장합니다.</p>
+
+      <h2>제6조 (이용자의 권리와 데이터 삭제 방법)</h2>
+      <ul>
+        <li>이용자는 언제든지 자신의 정보에 대한 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다.</li>
+        <li><strong>기기 데이터:</strong> 앱에서 책을 삭제하거나 앱을 삭제하면 기기에 저장된 이미지·텍스트·대본·오디오·지문이 삭제됩니다.</li>
+        <li><strong>서버 데이터:</strong> 앱에서 데이터 삭제를 실행하면 기기의 데이터와 서버의 익명 계정·이용 권수 기록이 삭제됩니다. 앱을 사용할 수 없는 경우 아래 이메일로 요청하면 본인 확인에 필요한 최소한의 정보를 확인한 뒤 처리합니다. <!-- TODO: 앱 내 삭제 경로(설정 화면) 구현 후 정확한 메뉴명 기재 --></li>
+        <li>구독은 앱 삭제나 계정 삭제로 자동 해지되지 않으므로 Apple 또는 Google 계정의 구독 설정에서 직접 해지해야 합니다.</li>
+        <li>외부 사업자(Anthropic, Google, ElevenLabs 등)의 처리 정보에 대한 요청은 개발자 또는 해당 사업자에게 할 수 있습니다.</li>
+      </ul>
+
+      <h2>제7조 (앱 접근 권한)</h2>
+      <ul>
+        <li>카메라: 책 페이지 촬영. 촬영은 이용자가 직접 시작할 때만 이루어지며 거부해도 다른 기능은 이용할 수 있습니다.</li>
+        <li>백그라운드 오디오 재생·잠금화면 컨트롤: 낭독을 화면이 꺼진 상태에서도 재생하기 위한 기능이며 개인정보를 수집하지 않습니다.</li>
+      </ul>
+
+      <h2>제8조 (안전성 확보 조치)</h2>
+      <p>AI 사업자의 접근 키는 앱에 포함하지 않고 서버(Supabase Edge Functions)에서 관리하며, 모든 통신은 암호화(HTTPS)됩니다. 서버 로그에는 본문·이미지·텍스트를 기록하지 않습니다.</p>
+
+      <h2>제9조 (개인정보 보호책임자 및 문의처)</h2>
+      <ul>
+        <li>개인정보 보호책임자: YKSoon</li>
+        <li>이메일: <a href="mailto:ksyong1990@gmail.com">ksyong1990@gmail.com</a></li>
+        <li>시행일: 2026-12-21 (초안)</li>
+      </ul>
+
+      <h2>제10조 (방침의 변경)</h2>
+      <p>방침이 변경되는 경우 이 페이지에 변경 내용과 시행일을 공지합니다. 수집 항목이 늘어나는 등 중요한 변경은 앱 업데이트와 함께 안내합니다.</p>
+      </article>
+      <footer>페이블윈드 · 문의 <a href="mailto:ksyong1990@gmail.com">ksyong1990@gmail.com</a></footer>
+    </main>
+  </body>
+</html>
